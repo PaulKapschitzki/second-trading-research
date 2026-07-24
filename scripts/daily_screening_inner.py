@@ -5,6 +5,10 @@ Daily screening script for trading strategies.
 
 import sys
 import os
+
+# Add src directory to Python path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
 from datetime import datetime
 from src.screening.engine import ScreeningEngine
 from src.utils.telegram import TelegramNotifier
