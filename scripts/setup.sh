@@ -11,11 +11,17 @@ apt-get update
 
 # Install Python and pip if not already installed
 echo "Installing Python and pip..."
-apt-get install -y python3 python3-pip
+apt-get install -y python3 python3-pip python3-full
 
-# Install project dependencies
+# Create virtual environment
+echo "Creating virtual environment..."
+python3 -m venv venv
+
+# Activate virtual environment and install dependencies
 echo "Installing Python dependencies..."
-pip3 install yfinance pandas requests
+source venv/bin/activate
+pip install yfinance pandas requests
+deactivate
 
 # Create .env file template if it doesn't exist
 if [ ! -f ".env" ]; then
@@ -38,4 +44,5 @@ fi
 echo "Setup completed successfully!"
 echo "Remember to:"
 echo "1. Update .env with your actual credentials"
-echo "2. Install Docker and Docker Compose for database (coming in next steps)"
+echo "2. Activate virtual environment before running scripts: source venv/bin/activate"
+echo "3. Install Docker and Docker Compose for database (coming in next steps)"
