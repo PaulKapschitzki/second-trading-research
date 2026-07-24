@@ -5,41 +5,31 @@ Daily screening script for trading strategies.
 
 import sys
 import os
+import subprocess
 from datetime import datetime
-from src.screening.engine import ScreeningEngine
-from src.utils.telegram import TelegramNotifier
 
 def main():
     """Main function to run daily screening."""
     
     print(f"Starting daily screening at {datetime.now()}")
     
-    # Initialize screening engine
-    engine = ScreeningEngine()
+    # Activate virtual environment
+    venv_python = "venv/bin/python3"
+    if not os.path.exists(venv_python):
+        print("Virtual environment not found. Please run setup.sh first.")
+        sys.exit(1)
     
-    # Define strategy path
-    strategy_path = "strategies/sample_strategy"
+    # Run the screening script in the virtual environment
+    script_path = "scripts/daily_screening_inner.py"
+    result = subprocess.run([venv_python, script_path], capture_output=True, text=True)
     
-    # Run screening
-    signals = engine.run_screening(strategy_path)
-    
-    # Format message
-    message = engine.format_signals_for_telegram(signals)
-    print(f"Formatted message:\n{message}")
-    
-    # Send via Telegram if credentials are available
-    try:
-        notifier = TelegramNotifier()
-        success = notifier.send_message(message)
-        if success:
-            print("Telegram message sent successfully")
-        else:
-            print("Failed to send Telegram message")
-    except ValueError as e:
-        print(f"Telegram not configured: {e}")
-        print("Printing to console instead")
-    
-    print("Daily screening completed")
+    if result.returncode == 0:
+        print("Daily screening completed successfully")
+        print(result.stdout)
+    else:
+        print("Daily screening failed")
+        print(result.stderr)
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
