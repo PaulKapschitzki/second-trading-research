@@ -16,14 +16,14 @@ class SampleStrategy:
         Generate trading signals based on moving average crossovers.
         
         Args:
-            data: DataFrame with at least 'close' column
+            data: DataFrame with at least 'Close' column (yfinance format)
             
         Returns:
             DataFrame with signals: 1 for buy, -1 for sell, 0 for hold
         """
-        # Calculate moving averages
-        data['ma_short'] = data['close'].rolling(window=self.short_window).mean()
-        data['ma_long'] = data['close'].rolling(window=self.long_window).mean()
+        # Calculate moving averages using 'Close' column from yfinance
+        data['ma_short'] = data['Close'].rolling(window=self.short_window).mean()
+        data['ma_long'] = data['Close'].rolling(window=self.long_window).mean()
         
         # Initialize signal column
         data['signal'] = 0

@@ -6,6 +6,10 @@ import sys
 import os
 import json
 from datetime import datetime
+
+# Add src directory to Python path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
 from src.data.manager import DataManager
 from strategies.sample_strategy.strategy import SampleStrategy
 
@@ -92,7 +96,7 @@ class ScreeningEngine:
                 # Get latest signal
                 if not result_df.empty and 'signal' in result_df.columns:
                     latest_signal = result_df['signal'].iloc[-1]
-                    latest_price = result_df['close'].iloc[-1]
+                    latest_price = result_df['Close'].iloc[-1]  # Use 'Close' from yfinance
                     
                     # Only include actionable signals (buy/sell, not hold)
                     if latest_signal != 0:
