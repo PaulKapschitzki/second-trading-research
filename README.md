@@ -27,6 +27,17 @@ Multi-Strategie Swingtrading-Infrastruktur auf Hetzner VPS.
    python3 scripts/daily_screening.py
    ```
 
+## Cron-Job für automatische Ausführung
+
+Um den täglichen Screening-Prozess zu automatisieren, können Sie den folgenden Cron-Job einrichten:
+
+```bash
+# Fügen Sie diese Zeile zu Ihrer crontab hinzu (crontab -e)
+0 9 * * 1-5 /root/swing-trading-infrastructure/scripts/daily_screening_cron.sh
+```
+
+Dies führt den Screening-Prozess an Werktagen um 9:00 Uhr morgens aus.
+
 ## Architekturentscheidungen
 
 Siehe docs/vault/decisions/
