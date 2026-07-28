@@ -13,6 +13,12 @@ Multi-Strategie Swingtrading-Infrastruktur auf Hetzner VPS.
 - `db/` - Datenbank-Dateien
 - `docs/vault/` - Dokumentation
 
+## Strategien
+
+### 3 Days Down Strategy
+Diese Strategie sucht nach 3 aufeinanderfolgenden Down Days (roten Kerzen) in Index-/ETF-Symbolen.
+Wenn ein solches Muster erkannt wird, wird eine Benachrichtigung gesendet.
+
 ## Schnellstart
 
 1. Setup ausführen:
@@ -24,7 +30,7 @@ Multi-Strategie Swingtrading-Infrastruktur auf Hetzner VPS.
 
 3. Täglichen Screening-Prozess ausführen:
    ```bash
-   python3 scripts/daily_screening.py
+   python3 scripts/daily_screening_3days.py
    ```
 
 ## Verfügbare Skills
