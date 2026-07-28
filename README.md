@@ -27,6 +27,19 @@ Multi-Strategie Swingtrading-Infrastruktur auf Hetzner VPS.
    python3 scripts/daily_screening.py
    ```
 
+## Verfügbare Skills
+
+### Enhanced Notification System
+Erweitertes Benachrichtigungssystem mit Unterstützung für Textnachrichten, 
+Nachrichten mit Buttons und zukünftige E-Mail-Zustellung.
+
+Verwendung:
+```python
+notifier = NotificationSystem()
+notifier.send_text_message("Nachricht")
+notifier.send_message_with_buttons("Nachricht", buttons)
+```
+
 ## Cron-Job für automatische Ausführung
 
 Um den täglichen Screening-Prozess zu automatisieren, können Sie den folgenden Cron-Job einrichten:
