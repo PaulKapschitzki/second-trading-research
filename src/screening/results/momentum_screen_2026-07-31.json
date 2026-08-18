@@ -1,0 +1,27 @@
+[
+  {
+    "Ticker": "PYPL",
+    "Momentum_Score": 0.3081,
+    "Return_Percent": "30.81%"
+  },
+  {
+    "Ticker": "ROST",
+    "Momentum_Score": 0.1919,
+    "Return_Percent": "19.19%"
+  },
+  {
+    "Ticker": "CTAS",
+    "Momentum_Score": 0.1869,
+    "Return_Percent": "18.69%"
+  },
+  {
+    "Ticker": "ADBE",
+    "Momentum_Score": 0.175,
+    "Return_Percent": "17.50%"
+  },
+  {
+    "Ticker": "MSFT",
+    "Momentum_Score": 0.1739,
+    "Return_Percent": "17.39%"
+  }
+]

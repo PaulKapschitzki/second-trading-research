@@ -1,0 +1,5 @@
+# Crontab for swing trading infrastructure
+# Run 3 Days Down strategy screening daily at 9:00 AM CET (Berlin time)
+0 9 * * 1-5 /root/swing-trading-infrastructure/scripts/daily_3days_screening_cron.sh
+
+# End of crontab

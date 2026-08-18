@@ -1,0 +1,8 @@
+"""
+Requirements for the Reverse Split Screener
+"""
+yfinance>=0.2.18
+pandas>=1.5.3
+numpy>=1.24.3
+requests>=2.31.0
+pytz>=2023.3

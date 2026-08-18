@@ -6,12 +6,24 @@ Daily screening script for the 3 Days Down strategy.
 import sys
 import os
 
-# Add project root to Python path
-project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, project_root)
+# Add the current directory and project root to Python path
+current_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.join(current_dir, '..')
+strategies_path = os.path.join(project_root, 'strategies')
 
-from strategies.three_days_down.strategy import ThreeDaysDownStrategy
-from src.utils.enhanced_notification_system import NotificationSystem
+sys.path.insert(0, project_root)
+sys.path.insert(0, strategies_path)
+
+# Now we can import the strategy
+try:
+    from three_days_down.strategy import ThreeDaysDownStrategy
+    from src.utils.enhanced_notification_system import NotificationSystem
+except ImportError as e:
+    # If that doesn't work, try direct path import
+    strategy_path = os.path.join(strategies_path, 'three_days_down')
+    sys.path.insert(0, strategy_path)
+    from strategy import ThreeDaysDownStrategy
+    from src.utils.enhanced_notification_system import NotificationSystem
 
 def main():
     """Main function to run daily screening for 3 Days Down strategy."""

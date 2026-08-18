@@ -1,0 +1,19 @@
+{
+  "name": "reverse_split_screener",
+  "version": "1.0.0",
+  "description": "Reverse Split Screener for US Small-Cap Stocks",
+  "main": "reverse_split_screener.py",
+  "scripts": {
+    "start": "python reverse_split_screener.py",
+    "test": "python -m pytest tests/"
+  },
+  "dependencies": {
+    "yfinance": "^0.2.18",
+    "pandas": "^1.5.3",
+    "numpy": "^1.24.3",
+    "requests": "^2.31.0",
+    "pytz": "^2023.3"
+  },
+  "author": "Trading Infrastructure Team",
+  "license": "MIT"
+}

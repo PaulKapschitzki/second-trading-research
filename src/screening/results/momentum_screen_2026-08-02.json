@@ -1,0 +1,22 @@
+[
+  {
+    "Ticker": "MSFT",
+    "Momentum_Score": 0.2016,
+    "Return_Percent": "20.16%"
+  },
+  {
+    "Ticker": "AMZN",
+    "Momentum_Score": 0.1123,
+    "Return_Percent": "11.23%"
+  },
+  {
+    "Ticker": "AAPL",
+    "Momentum_Score": -0.012,
+    "Return_Percent": "-1.20%"
+  },
+  {
+    "Ticker": "GOOGL",
+    "Momentum_Score": -0.0282,
+    "Return_Percent": "-2.82%"
+  }
+]
