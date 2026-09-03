@@ -37,13 +37,27 @@ data_system.fetch_and_store_historical_data(["SPY", "QQQ"], period="1mo")
 spy_data = data_system.get_stored_data("SPY")
 ```
 
-### Strategie-Engine (In Arbeit)
-Die Strategie-Engine ist die nächste Komponente in der Entwicklung. Sie wird für die Ausführung von Handelsstrategien, die Signalgenerierung und das Backtesting verantwortlich sein.
+### Strategie-Engine
+Die Strategie-Engine ist für die Ausführung von Handelsstrategien, die Signalgenerierung und das Backtesting verantwortlich.
 
-Geplante Funktionen:
+#### Funktionen:
 - Framework für verschiedene Handelsstrategien
 - Signalgenerierung basierend auf Marktanalysen
 - Backtesting-Modul für historische Performance-Tests
+
+#### Verwendung:
+```python
+from src.strategy_engine import StrategyEngine
+
+# Initialisierung
+engine = StrategyEngine()
+
+# Signale generieren
+signals = engine.generate_signals(["SPY", "QQQ"])
+
+# Backtest durchführen
+results = engine.run_backtest("three_days_down", ["SPY", "QQQ"], "2026-01-01", "2026-08-31")
+```
 
 ### 3 Days Down Strategy
 Diese Strategie sucht nach 3 aufeinanderfolgenden Down Days (roten Kerzen) in Index-/ETF-Symbolen.

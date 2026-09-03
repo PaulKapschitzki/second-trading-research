@@ -1,0 +1,11 @@
+# Crontab for swing trading infrastructure
+# Run 3 Days Down strategy screening daily at 9:00 AM CET (Berlin time)
+0 9 * * 1-5 /root/swing-trading-infrastructure/scripts/daily_3days_screening_cron.sh
+
+# Run Momentum Screener monthly on the first day of each month at 9:00 AM CET (Berlin time)
+0 9 1 * * /root/swing-trading-infrastructure/src/screening/momentum_screener/run_extended_telegram_momentum_screener.sh
+
+# Run historical data update daily at 8:00 AM CET (Berlin time)
+0 8 * * 1-5 /root/swing-trading-infrastructure/scripts/update_historical_data.sh
+
+# End of crontab

@@ -40,9 +40,32 @@ def initialize_database(db_path="./data/trading_data.db"):
         )
     """)
     
+    # Erstelle die Tabelle für historische Preisdaten mit Zeitrahmen (für Backtesting)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS historical_price_data (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            symbol TEXT NOT NULL,
+            datetime TEXT NOT NULL,
+            timeframe TEXT NOT NULL,
+            open REAL NOT NULL,
+            high REAL NOT NULL,
+            low REAL NOT NULL,
+            close REAL NOT NULL,
+            volume INTEGER NOT NULL,
+            prev_close REAL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(symbol, datetime, timeframe)
+        )
+    """)
+    
     # Erstelle einen Index für schnellere Abfragen
     cursor.execute("""
         CREATE INDEX IF NOT EXISTS idx_symbol_date ON price_data (symbol, date)
+    """)
+    
+    # Erstelle einen Index für die historischen Daten
+    cursor.execute("""
+        CREATE INDEX IF NOT EXISTS idx_historical_symbol_datetime ON historical_price_data (symbol, datetime, timeframe)
     """)
     
     # Erstelle die Tabelle für fundamentale Daten (für zukünftige Erweiterungen)
@@ -102,6 +125,32 @@ def insert_price_data(conn, symbol, date, open_price, high, low, close, volume, 
     
     conn.commit()
 
+def insert_historical_price_data(conn, symbol, datetime, timeframe, open_price, high, low, close, volume, prev_close=None):
+    """
+    Fügt historische Preisdaten in die Datenbank ein.
+    
+    Args:
+        conn (sqlite3.Connection): Datenbankverbindung
+        symbol (str): Symbol des Wertpapiers
+        datetime (str): Datum und Uhrzeit
+        timeframe (str): Zeitrahmen (daily, hourly, four_hour)
+        open_price (float): Eröffnungskurs
+        high (float): Höchstkurs
+        low (float): Tiefstkurs
+        close (float): Schlusskurs
+        volume (int): Handelsvolumen
+        prev_close (float, optional): Vorheriger Schlusskurs
+    """
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+        INSERT OR REPLACE INTO historical_price_data 
+        (symbol, datetime, timeframe, open, high, low, close, volume, prev_close)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (symbol, datetime, timeframe, open_price, high, low, close, volume, prev_close))
+    
+    conn.commit()
+
 def get_price_data(conn, symbol, start_date=None, end_date=None):
     """
     Ruft Preisdaten aus der Datenbank ab.
@@ -129,6 +178,42 @@ def get_price_data(conn, symbol, start_date=None, end_date=None):
         params.append(end_date)
     
     query += " ORDER BY date"
+    
+    cursor.execute(query, params)
+    return cursor.fetchall()
+
+def get_historical_price_data(conn, symbol, timeframe=None, start_datetime=None, end_datetime=None):
+    """
+    Ruft historische Preisdaten aus der Datenbank ab.
+    
+    Args:
+        conn (sqlite3.Connection): Datenbankverbindung
+        symbol (str): Symbol des Wertpapiers
+        timeframe (str, optional): Zeitrahmen (daily, hourly, four_hour)
+        start_datetime (str, optional): Startdatum und Uhrzeit
+        end_datetime (str, optional): Enddatum und Uhrzeit
+        
+    Returns:
+        list: Liste von Tupeln mit den historischen Preisdaten
+    """
+    cursor = conn.cursor()
+    
+    query = "SELECT * FROM historical_price_data WHERE symbol = ?"
+    params = [symbol]
+    
+    if timeframe:
+        query += " AND timeframe = ?"
+        params.append(timeframe)
+    
+    if start_datetime:
+        query += " AND datetime >= ?"
+        params.append(start_datetime)
+    
+    if end_datetime:
+        query += " AND datetime <= ?"
+        params.append(end_datetime)
+    
+    query += " ORDER BY datetime"
     
     cursor.execute(query, params)
     return cursor.fetchall()

@@ -1,0 +1,39 @@
+{
+  "date": "2026-09-03",
+  "summary": {
+    "signals_found": 2,
+    "trades_executed": 1,
+    "performance_metrics": {
+      "total_return": 0.015,
+      "sharpe_ratio": 1.2,
+      "max_drawdown": -0.008,
+      "volatility": 0.02
+    }
+  },
+  "signals": [
+    {
+      "symbol": "SPY",
+      "signal_type": "three_days_down",
+      "date": "2026-09-03",
+      "confidence": "high"
+    },
+    {
+      "symbol": "QQQ",
+      "signal_type": "three_days_down",
+      "date": "2026-09-03",
+      "confidence": "medium"
+    }
+  ],
+  "trades": [
+    {
+      "symbol": "SPY",
+      "entry_date": "2026-09-03",
+      "exit_date": "2026-09-03",
+      "entry_price": 400.0,
+      "exit_price": 405.0,
+      "quantity": 100,
+      "pnl": 500.0,
+      "commission": 1.0
+    }
+  ]
+}
